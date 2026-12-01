@@ -28,7 +28,25 @@ public class Day01 {
     }
 
     public static String calculatePart2(String filename) {
-        return "To be done.";
+        List<String> inputValues = InputDataReader.readInput(filename);
+
+        HashMap<Integer, Integer> totals = new HashMap<>();
+        inputValues.stream()
+                .map(Integer::parseInt)
+                .forEach(value -> {
+                    if (totals.containsKey(value)) {
+                        totals.put(value, totals.get(value) + 1);
+                    } else {
+                        totals.put(value, 1);
+                    }
+                });
+        Integer result = totals.entrySet().stream()
+                .sorted(Map.Entry.comparingByValue())
+                .limit(3)
+                .map(Map.Entry::getKey)
+                .reduce((a, b) -> a * b)
+                .orElse(0);
+        return String.valueOf(result);
     }
 
     public static void main(String[] args) {
