@@ -1,6 +1,6 @@
 package nl.e86.aoc.aoc2026.day01;
 
-import nl.e86.aoc.aoc2025.util.InputDataReader;
+import nl.e86.aoc.aoc2026.util.InputDataReader;
 
 import java.util.*;
 

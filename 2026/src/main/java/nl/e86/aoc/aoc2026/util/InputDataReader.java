@@ -1,6 +1,6 @@
-package nl.e86.aoc.aoc2025.util;
+package nl.e86.aoc.aoc2026.util;
 
-import nl.e86.aoc.aoc2025.day01.Day01;
+import nl.e86.aoc.aoc2026.day01.Day01;
 
 import java.io.BufferedReader;
 import java.io.IOException;
