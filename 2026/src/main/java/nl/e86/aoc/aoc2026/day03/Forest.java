@@ -4,8 +4,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static nl.e86.aoc.aoc2026.util.Logger.log;
-
 public class Forest {
     private static final char TREE = '#';
 
@@ -28,26 +26,47 @@ public class Forest {
     }
 
     public int findSquares() {
+        return findSquares(false);
+    }
+
+    public int findSquares(boolean includeRotation) {
         int numberOfSquares = 0;
         for (int i = 2; i <= Math.min(areaHeight, areaWidth); ++i) {
-            numberOfSquares += findSquares(i);
+            numberOfSquares += findSquares(i, includeRotation);
         }
         return numberOfSquares;
     }
 
-    private int findSquares(int dimension) {
+    private int findSquares(int dimension, boolean includeRotation) {
+        // dimension 2 => 1 orientation
+        // dimension 3 => 2 orientations
+        // dimension 4 => 3 orientations
         int numberOfSquares = 0;
         for (int i = 0; i + dimension <= areaWidth; ++i) {
             for (int j = 0; j + dimension <= areaHeight; ++j) {
                 Coordinate topLeft = new Coordinate(i, j);
-                Coordinate topRight = new Coordinate(i, j + dimension - 1);
-                Coordinate bottomLeft = new Coordinate(i + dimension - 1, j);
+                Coordinate topRight = new Coordinate(i + dimension - 1, j);
+                Coordinate bottomLeft = new Coordinate(i, j + dimension - 1);
                 Coordinate bottomRight = new Coordinate(i + dimension - 1, j + dimension - 1);
                 if (treesMap.get(topLeft)
                         && treesMap.get(topRight)
                         && treesMap.get(bottomLeft)
                         && treesMap.get(bottomRight)) {
                     numberOfSquares++;
+                }
+                if (includeRotation) {
+                    for (int n = 1; n < dimension - 1; ++n) {
+                        Coordinate topLeftRotated = new Coordinate(i + n, j);
+                        Coordinate topRightRotated = new Coordinate(i + dimension - 1, j + n);
+                        Coordinate bottomLeftRotated = new Coordinate(i, j + dimension - 1 - n);
+                        Coordinate bottomRightRotated = new Coordinate(i + dimension - 1 - n, j + dimension - 1);
+                        if (treesMap.get(topLeftRotated)
+                                && treesMap.get(topRightRotated)
+                                && treesMap.get(bottomLeftRotated)
+                                && treesMap.get(bottomRightRotated)) {
+                            numberOfSquares++;
+                        }
+                    }
                 }
             }
         }

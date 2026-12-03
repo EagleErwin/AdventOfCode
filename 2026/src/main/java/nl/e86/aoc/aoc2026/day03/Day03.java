@@ -16,9 +16,13 @@ public class Day03 {
     }
 
     public static String calculatePart2(String filename) {
+        Logger.enable();
         List<String> inputValues = InputDataReader.readInput(filename);
+        Forest forest = new Forest(inputValues);
 
-        return String.valueOf(0);
+        int numberOfSquares = forest.findSquares(true);
+
+        return String.valueOf(numberOfSquares);
     }
 
     public static void main(String[] args) {
