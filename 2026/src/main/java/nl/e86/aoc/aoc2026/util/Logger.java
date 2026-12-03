@@ -7,9 +7,9 @@ public class Logger {
         Logger.logEnabled = true;
     }
 
-    public static void log(String logLine) {
+    public static void log(Object object) {
         if (logEnabled) {
-            System.out.println(logLine);
+            System.out.println(object);
         }
     }
 }
