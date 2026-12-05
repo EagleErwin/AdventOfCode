@@ -1,7 +1,6 @@
 package nl.e86.aoc.aoc2026.day03;
 
 import nl.e86.aoc.aoc2026.util.InputDataReader;
-import nl.e86.aoc.aoc2026.util.Logger;
 
 import java.util.List;
 
@@ -16,7 +15,6 @@ public class Day03 {
     }
 
     public static String calculatePart2(String filename) {
-        Logger.enable();
         List<String> inputValues = InputDataReader.readInput(filename);
         Forest forest = new Forest(inputValues);
 
