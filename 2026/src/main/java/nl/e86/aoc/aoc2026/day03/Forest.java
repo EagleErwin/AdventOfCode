@@ -1,5 +1,7 @@
 package nl.e86.aoc.aoc2026.day03;
 
+import nl.e86.aoc.aoc2026.util.Coordinate;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

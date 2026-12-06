@@ -1,7 +1,5 @@
 package nl.e86.aoc.aoc2026.util;
 
-import nl.e86.aoc.aoc2026.day01.Day01;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,7 +12,7 @@ import java.util.List;
 public class InputDataReader {
     public static List<String> readInput(String filename) {
         List<String> input = Collections.emptyList();
-        URL resource = Day01.class.getClassLoader().getResource(filename);
+        URL resource = InputDataReader.class.getClassLoader().getResource(filename);
 
         if (resource == null) {
             System.err.println("Unable to open resource " + filename);
