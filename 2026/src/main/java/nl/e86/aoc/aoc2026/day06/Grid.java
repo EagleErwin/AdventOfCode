@@ -11,11 +11,24 @@ import static nl.e86.aoc.aoc2026.util.Logger.log;
 
 public class Grid {
     private static final Pattern INPUT_STRING_PATTERN = Pattern.compile("^(\\d+)-([\\d+,]+)$");
-    private Set<Light> lights = new HashSet<>();
+
+    /*
+    The light with ID 1 goes at coordinates 47,30.
+    The light with ID 2 goes at coordinates 29,59.
+    The light with ID 3 goes at coordinates 56,35.
+     */
+    private static final Map<Light, Coordinate> DESIRED_POSITIONS = new HashMap<>();
+    static {
+        DESIRED_POSITIONS.put(new Light(1), new Coordinate(47, 30));
+        DESIRED_POSITIONS.put(new Light(2), new Coordinate(29, 59));
+        DESIRED_POSITIONS.put(new Light(3), new Coordinate(56, 35));
+    }
+
+    private Map<Coordinate, Light> lightsMap = new HashMap<>();
+    private final Set<Light> lights = new HashSet<>();
     private boolean constructed = false;
     private int gridSize = -1;
 
-    private Map<Coordinate, Light> lightsMap = new HashMap<>();
 
     public void addLightFromInput(String input) {
         Matcher matcher = INPUT_STRING_PATTERN.matcher(input);
@@ -50,8 +63,109 @@ public class Grid {
         if (!constructed) {
             construct();
         }
-        Coordinate center = new Coordinate((gridSize - 1) / 2, (gridSize - 1) / 2);
+        Coordinate center = new Coordinate(0,0);
         return lightsMap.get(center);
+    }
+
+    public Coordinate getLocationOf(Light l) {
+        if (!constructed) {
+            construct();
+        }
+        for (Map.Entry<Coordinate, Light> entry : lightsMap.entrySet()) {
+            if (entry.getValue().equals(l)) {
+                return entry.getKey();
+            }
+        }
+        System.err.println("Light " + l + " not found.");
+        return null;
+    }
+
+    public void solve() {
+        if (!constructed) {
+            construct();
+        }
+
+        if (isSolved()) {
+            return;
+        }
+        for (int i = 0; i < 3; ++i) {
+            rotate();
+            if (isSolved()) {
+                return;
+            }
+        }
+        flip();
+        if (isSolved()) {
+            return;
+        }
+        for (int i = 0; i < 3; ++i) {
+            rotate();
+            if (isSolved()) {
+                return;
+            }
+        }
+
+        System.err.println("Failed to solve grid.");
+    }
+
+    private boolean isSolved() {
+        boolean solved = true;
+        Coordinate pos1 = getLocationOf(new Light(1));
+        Coordinate pos2 = getLocationOf(new Light(2));
+        Coordinate pos3 = getLocationOf(new Light(3));
+
+        int xOffset = DESIRED_POSITIONS.get(new Light(1)).getX() - pos1.getX();
+        int yOffset = DESIRED_POSITIONS.get(new Light(1)).getY() - pos1.getY();
+
+        if (pos2.getX() + xOffset == DESIRED_POSITIONS.get(new Light(2)).getX()
+                && pos2.getY() + yOffset == DESIRED_POSITIONS.get(new Light(2)).getY()
+                && pos3.getX() + xOffset == DESIRED_POSITIONS.get(new Light(3)).getX()
+                && pos3.getY() + yOffset ==  DESIRED_POSITIONS.get(new Light(3)).getY()) {
+            log("Solved anyway!");
+            log("Position of 1 " + getLocationOf(new Light(1)));
+            log("Position of 2 " + getLocationOf(new Light(2)));
+            log("Position of 3 " + getLocationOf(new Light(3)));
+
+            // Transpose
+            HashMap<Coordinate, Light> transposedLightsMap = new HashMap<>();
+            for (Map.Entry<Coordinate, Light> entry : lightsMap.entrySet()) {
+                Coordinate currentCoordinate = entry.getKey();
+                int newX = currentCoordinate.getX() + xOffset;
+                int newY = currentCoordinate.getY() + yOffset;
+                Coordinate newCoordinate = new Coordinate(newX, newY);
+                transposedLightsMap.put(newCoordinate, entry.getValue());
+            }
+            lightsMap = transposedLightsMap;
+            solved = true;
+        }
+
+        return solved;
+    }
+
+    private void rotate() {
+        if (!constructed) {
+            construct();
+        }
+        HashMap<Coordinate, Light> rotatedLightsMap = new HashMap<>();
+        for (Map.Entry<Coordinate, Light> entry : lightsMap.entrySet()) {
+            Coordinate currentCoordinate = entry.getKey();
+            Coordinate newCoordinate = new Coordinate(currentCoordinate.getY(), -currentCoordinate.getX());
+            rotatedLightsMap.put(newCoordinate, entry.getValue());
+        }
+        lightsMap = rotatedLightsMap;
+    }
+
+    private void flip() {
+        if (!constructed) {
+            construct();
+        }
+        HashMap<Coordinate, Light> rotatedLightsMap = new HashMap<>();
+        for (Map.Entry<Coordinate, Light> entry : lightsMap.entrySet()) {
+            Coordinate currentCoordinate = entry.getKey();
+            Coordinate newCoordinate = new Coordinate(currentCoordinate.getX(), -currentCoordinate.getY());
+            rotatedLightsMap.put(newCoordinate, entry.getValue());
+        }
+        lightsMap = rotatedLightsMap;
     }
 
     private void construct() {
@@ -117,6 +231,17 @@ public class Grid {
             log("Next row: " + (y + 1));
 
         }
+
+        // Transform to CCS
+        HashMap<Coordinate, Light> transposedLightsMap = new HashMap<>();
+        for (Map.Entry<Coordinate, Light> entry : lightsMap.entrySet()) {
+            Coordinate currentCoordinate = entry.getKey();
+            int newX = currentCoordinate.getX() - (gridSize - 1) / 2;
+            int newY = currentCoordinate.getY() - (gridSize - 1) / 2;
+            Coordinate newCoordinate = new Coordinate(newX, newY);
+            transposedLightsMap.put(newCoordinate, entry.getValue());
+        }
+        lightsMap = transposedLightsMap;
         constructed = true;
     }
 }

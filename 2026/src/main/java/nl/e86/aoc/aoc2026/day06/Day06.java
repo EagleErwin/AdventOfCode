@@ -1,6 +1,8 @@
 package nl.e86.aoc.aoc2026.day06;
 
+import nl.e86.aoc.aoc2026.util.Coordinate;
 import nl.e86.aoc.aoc2026.util.InputDataReader;
+import nl.e86.aoc.aoc2026.util.Logger;
 
 import java.util.List;
 
@@ -19,9 +21,16 @@ public class Day06 {
     }
 
     public static String calculatePart2(String filename) {
+        int id = 2026;
         List<String> inputValues = InputDataReader.readInput(filename);
+        Grid lightsGrid = new Grid();
 
-        return String.valueOf(0);
+        for (String line : inputValues) {
+            lightsGrid.addLightFromInput(line);
+        }
+        lightsGrid.solve();
+        Coordinate location = lightsGrid.getLocationOf(new Light(id));
+        return location.getX() + "," + location.getY();
     }
 
     public static void main(String[] args) {
